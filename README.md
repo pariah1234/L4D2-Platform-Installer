@@ -5,13 +5,12 @@ Instead of relying on the in-game addon system, the app downloads your mods, unp
 Features
 
 Finds your Left 4 Dead 2 platform folder automatically, or lets you pick it in File Explorer
-Paste a Steam Workshop link or ID and the app downloads the addon through SteamCMD. Whole Workshop collections are expanded into their items
 Shows each addon's name, size and description before you install
 Also installs mods downloaded from other sites such as GameBanana, GameMaps and ModDB (.vpk, .zip, .7z and .rar files)
 Lets you merge new mods into your existing mod pack or replace it
 Builds the new pack safely: your existing pack is only replaced after the new one is built successfully
 One-click Revert to Vanilla to go back to a clean game, and restore your mods again later
-Dark interface with a progress bar, status line, activity log and a built-in Help / FAQ
+A built-in Help / FAQ
 
 Your Steam password is never stored. SteamCMD asks for it in its own window.
 
