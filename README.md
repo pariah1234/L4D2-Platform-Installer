@@ -4,10 +4,10 @@ Native Windows app (C++17 / Win32, no dependencies) that builds one Versus-ready
 `Left 4 Dead 2/platform/pak01_dir.vpk`.
 
 ## Use
-1. Run `L4D2AddonInstaller.exe`. It auto-detects Left 4 Dead 2; otherwise click **Find L4D2 Platform Folder**
+1. Run `L4D2 Platform Installer v10.exe`. It auto-detects Left 4 Dead 2; otherwise click **Find L4D2 Platform Folder**
    and pick the `platform` folder inside the game folder.
 2. Add mods to the list:
-   - **Add Links / IDs** - Steam Workshop items *or collections* (collections are expanded to their items).
+   - **Add Link / ID** - Steam Workshop items *or collections* (collections are expanded to their items).
    - **Add Files...** or drag & drop - `.vpk`, `.zip`, `.7z`, `.rar` downloaded from GameBanana, GameMaps, ModDB, etc.
      Archives may contain a `.vpk` or loose game files (models, materials, maps, ...).
    - The **Workshop / GameBanana / GameMaps / ModDB** buttons open those sites in your browser.
