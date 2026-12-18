@@ -1,19 +1,35 @@
-L4D2 Platform Installer is a Windows app that installs Left 4 Dead 2 addons a different way than the usual Workshop method, so they can be used on Valve official servers.
+# L4D2 Platform Installer (C++)
 
-Instead of relying on the in-game addon system, the app downloads your mods, unpacks them, merges everything into a single pak01_dir folder inside your game's platform folder, and packs it into pak01_dir.vpk with the game's own vpk.exe.
+Native Windows app (C++17 / Win32, no dependencies) that builds one Versus-ready mod pack:
+`Left 4 Dead 2/platform/pak01_dir.vpk`.
 
-Features
+## Use
+1. Run `L4D2AddonInstaller.exe`. It auto-detects Left 4 Dead 2; otherwise click **Find L4D2 Platform Folder**
+   and pick the `platform` folder inside the game folder.
+2. Add mods to the list:
+   - **Add Links / IDs** - Steam Workshop items *or collections* (collections are expanded to their items).
+   - **Add Files...** or drag & drop - `.vpk`, `.zip`, `.7z`, `.rar` downloaded from GameBanana, GameMaps, ModDB, etc.
+     Archives may contain a `.vpk` or loose game files (models, materials, maps, ...).
+   - The **Workshop / GameBanana / GameMaps / ModDB** buttons open those sites in your browser.
+3. Enter your Steam username (only needed for Workshop items; the account must own L4D2).
+4. **Download, Pack & Install**. Merge or Replace if a pack already exists. For Workshop items a SteamCMD
+   window opens: type your password / Steam Guard code there.
+5. **Revert to Vanilla / Restore** renames the pack to `pak01_dir.vpk.backup` and back.
 
-Finds your Left 4 Dead 2 platform folder automatically, or lets you pick it in File Explorer
-Shows each addon's name, size and description before you install
-Also installs mods downloaded from other sites such as GameBanana, GameMaps and ModDB (.vpk, .zip, .7z and .rar files)
-Lets you merge new mods into your existing mod pack or replace it
-Builds the new pack safely: your existing pack is only replaced after the new one is built successfully
-One-click Revert to Vanilla to go back to a clean game, and restore your mods again later
-A built-in Help / FAQ
+Mods are merged in list order; later mods win on file clashes.
 
-Your Steam password is never stored. SteamCMD asks for it in its own window.
+## How it works
+Workshop items download with SteamCMD (appid 550), every mod is unpacked with the game's `bin\vpk.exe`,
+merged into `platform\pak01_dir`, and `vpk.exe` packs that folder into `platform\pak01_dir.vpk`.
+The previous pack is only replaced after the new one was built successfully.
 
-Please note: using this on any server that is not a Valve server carries the risk of being prevented from joining, kicked, or possibly banned.
+## Notes
+- Your Steam password is never stored or passed on a command line.
+- Archives are extracted with the `tar.exe` that ships with Windows 10/11. If a `.rar`/`.7z` fails, extract it
+  with 7-Zip and add the `.vpk`.
+- Settings: `%LOCALAPPDATA%\L4D2VersusDownloader\l4d2_config.json`.
 
-Not affiliated with or endorsed by Valve. Left 4 Dead 2 and Steam are trademarks of Valve Corporation. This project doesn't include or redistribute vpk.exe or SteamCMD.
+## Build
+    cmake -B build && cmake --build build --config Release     # Visual Studio or MinGW on Windows
+    ctest --test-dir build                                      # logic tests (fake vpk/steamcmd; POSIX shell + zip)
+Cross-compile from Linux: `cmake -B build-win -DCMAKE_TOOLCHAIN_FILE=mingw-toolchain.cmake`.
